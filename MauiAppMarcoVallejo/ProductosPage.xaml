@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiAppMarcoVallejo.ProductosPage"
+    Title="Productos"
+    BackgroundColor="#F1F5F9">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="15">
+
+            <!-- Encabezado -->
+            <VerticalStackLayout
+                Spacing="5"
+                Margin="0,10,0,5">
+
+                <Label
+                    Text="GESTIÓN DE PRODUCTOS"
+                    FontSize="13"
+                    FontAttributes="Bold"
+                    TextColor="#64748B"
+                    HorizontalOptions="Center"/>
+
+                <Label
+                    Text="Registro de productos"
+                    FontSize="25"
+                    FontAttributes="Bold"
+                    TextColor="#1E293B"
+                    HorizontalOptions="Center"/>
+
+                <Label
+                    Text="Administra la información de tus productos"
+                    FontSize="13"
+                    TextColor="#64748B"
+                    HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- Tarjeta del formulario -->
+            <Border
+                BackgroundColor="White"
+                Stroke="#E2E8F0"
+                StrokeThickness="1"
+                Padding="20"
+                StrokeShape="RoundRectangle 16">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <!-- ID -->
+                    <Label
+                        Text="ID del producto"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="txtId"
+                        Placeholder="Ingrese el ID"
+                        Keyboard="Numeric"
+                        BackgroundColor="#F8FAFC"
+                        TextColor="#1E293B"
+                        PlaceholderColor="#94A3B8"
+                        HeightRequest="48"/>
+
+                    <!-- Nombre -->
+                    <Label
+                        Text="Nombre"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="txtNombre"
+                        Placeholder="Ingrese el nombre"
+                        BackgroundColor="#F8FAFC"
+                        TextColor="#1E293B"
+                        PlaceholderColor="#94A3B8"
+                        HeightRequest="48"/>
+
+                    <!-- Descripción -->
+                    <Label
+                        Text="Descripción"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="txtDescripcion"
+                        Placeholder="Ingrese la descripción"
+                        BackgroundColor="#F8FAFC"
+                        TextColor="#1E293B"
+                        PlaceholderColor="#94A3B8"
+                        HeightRequest="48"/>
+
+                    <!-- Precio -->
+                    <Label
+                        Text="Precio"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="txtPrecio"
+                        Placeholder="Ingrese el precio"
+                        Keyboard="Numeric"
+                        BackgroundColor="#F8FAFC"
+                        TextColor="#1E293B"
+                        PlaceholderColor="#94A3B8"
+                        HeightRequest="48"/>
+
+                    <!-- Stock -->
+                    <Label
+                        Text="Stock"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        TextColor="#334155"/>
+
+                    <Entry
+                        x:Name="txtStock"
+                        Placeholder="Ingrese el stock"
+                        Keyboard="Numeric"
+                        BackgroundColor="#F8FAFC"
+                        TextColor="#1E293B"
+                        PlaceholderColor="#94A3B8"
+                        HeightRequest="48"/>
+
+                    <!-- Categoría -->
+                    <Label
+                        Text="Categoría"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        TextColor="#334155"/>
+
+                    <Picker
+                        x:Name="pickerCategoria"
+                        Title="Seleccione una categoría"
+                        ItemDisplayBinding="{Binding Nombre}"
+                        BackgroundColor="#F8FAFC"
+                        TextColor="#1E293B"
+                        TitleColor="#94A3B8"
+                        HeightRequest="48"/>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Botones CRUD -->
+            <VerticalStackLayout Spacing="10">
+
+                <Label
+                    Text="ACCIONES"
+                    FontSize="12"
+                    FontAttributes="Bold"
+                    TextColor="#64748B"/>
+
+                <Grid
+                    ColumnDefinitions="*,*"
+                    RowDefinitions="Auto,Auto,Auto"
+                    ColumnSpacing="10"
+                    RowSpacing="10">
+
+                    <Button
+                        x:Name="cmdConsultar"
+                        Text="Consultar"
+                        Clicked="cmdConsultar_Clicked"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Grid.Row="0"
+                        Grid.Column="0"/>
+
+                    <Button
+                        x:Name="cmdInsertar"
+                        Text="Insertar"
+                        Clicked="cmdInsertar_Clicked"
+                        BackgroundColor="#16A34A"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Grid.Row="0"
+                        Grid.Column="1"/>
+
+                    <Button
+                        x:Name="cmdActualizar"
+                        Text="Actualizar"
+                        Clicked="cmdActualizar_Clicked"
+                        BackgroundColor="#D97706"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Grid.Row="1"
+                        Grid.Column="0"/>
+
+                    <Button
+                        x:Name="cmdEliminar"
+                        Text="Eliminar"
+                        Clicked="cmdEliminar_Clicked"
+                        BackgroundColor="#DC2626"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Grid.Row="1"
+                        Grid.Column="1"/>
+
+                    <Button
+                        x:Name="cmdVolver"
+                        Text="Volver"
+                        Clicked="cmdVolver_Clicked"
+                        BackgroundColor="#475569"
+                        TextColor="White"
+                        CornerRadius="10"
+                        HeightRequest="48"
+                        Grid.Row="2"
+                        Grid.ColumnSpan="2"/>
+
+                </Grid>
+            </VerticalStackLayout>
+
+            <Label
+                Text="Sistema de gestión de productos"
+                FontSize="11"
+                TextColor="#94A3B8"
+                HorizontalOptions="Center"
+                Margin="0,5,0,10"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
